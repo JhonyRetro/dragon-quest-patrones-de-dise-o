@@ -1,0 +1,20 @@
+package com.taller.patrones.infrastructure.combat.damageStrategy;
+
+import com.taller.patrones.domain.Attack;
+import com.taller.patrones.domain.Character;
+import java.util.Random;
+
+public class CriticalDamage implements DamageFormula {
+    @Override
+    public int calculateDamage(Character attacker, Character defender, Attack attack) {
+        float p = 0.2f;
+        Random randomNumber = new Random();
+        if (randomNumber.nextFloat() < p) {
+            int raw = attacker.getAttack() * attack.getBasePower() / 100;
+            int critDamage = (int) (raw * 1.5f);
+            return Math.max(1, critDamage);
+        } else {
+            return new NormalDamage().calculateDamage(attacker, defender, attack);
+        }
+    }
+}

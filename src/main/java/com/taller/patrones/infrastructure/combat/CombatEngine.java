@@ -3,6 +3,7 @@ package com.taller.patrones.infrastructure.combat;
 import com.taller.patrones.domain.Attack;
 import com.taller.patrones.domain.Character;
 import com.taller.patrones.infrastructure.combat.attacks.AttackFactory;
+import com.taller.patrones.infrastructure.combat.damageStrategy.*;
 
 /**
  * Motor de combate. Calcula daño y crea ataques.
@@ -26,16 +27,17 @@ public class CombatEngine {
     public int calculateDamage(Character attacker, Character defender, Attack attack) {
         return switch (attack.getType()) {
             case NORMAL -> {
-                int raw = attacker.getAttack() * attack.getBasePower() / 100;
-                yield Math.max(1, raw - defender.getDefense());
+                yield new NormalDamage().calculateDamage(attacker, defender, attack);
             }
             case SPECIAL -> {
-                int raw = attacker.getAttack() * attack.getBasePower() / 100;
-                int effectiveDef = defender.getDefense() / 2;
-                yield Math.max(1, raw - effectiveDef);
+                yield new SpecialDamage().calculateDamage(attacker, defender, attack);
             }
-            case STATUS -> attacker.getAttack(); // Los de estado no hacen daño directo... ¿o sí?
-            default -> 0;
+            case STATUS -> {
+                yield new StatusDamage().calculateDamage(attacker, defender, attack);
+            }
+            case CRITICAL -> {
+                yield new CriticalDamage().calculateDamage(attacker, defender, attack);
+            }
         };
     }
 }
