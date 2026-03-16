@@ -20,19 +20,12 @@ public class BattleService {
     private final CombatEngine combatEngine = new CombatEngine();
     private final BattleRepository battleRepository = new BattleRepository();
 
-    public static final List<String> PLAYER_ATTACKS = List.of("TACKLE", "SLASH", "FIREBALL", "ICE_BEAM", "POISON_STING", "THUNDER");
+    public static final List<String> PLAYER_ATTACKS = List.of("TACKLE", "SLASH", "FIREBALL", "ICE_BEAM", "POISON_STING", "THUNDER", "METEOR");
     public static final List<String> ENEMY_ATTACKS = List.of("TACKLE", "SLASH", "FIREBALL");
 
     public BattleStartResult startBattle(String playerName, String enemyName) {
-        Character player = new Character(
-                playerName != null ? playerName : "Héroe",
-                150, 25, 15, 20
-        );
-
-        Character enemy = new Character(
-                enemyName != null ? enemyName : "Dragón",
-                120, 30, 10, 15
-        );
+        Character player = new Character.Builder().name(playerName).hp(150).attack(25).defense(15).speed(20).build();
+        Character enemy = new Character.Builder().name(enemyName).hp(120).attack(30).defense(10).speed(15).build();
 
         Battle battle = new Battle(player, enemy);
         String battleId = UUID.randomUUID().toString();

@@ -21,6 +21,52 @@ public class Character {
         this.speed = speed;
     }
 
+    public static class Builder {
+        private String name;
+        private int hp;
+        private int attack;
+        private int defense;
+        private int speed;
+
+        public Character build() {
+            return new Character(this);
+        }
+
+        public Builder name(String name) {
+            this.name = name;
+            return this;
+        }
+
+        public Builder hp(int hp) {
+            this.hp = hp;
+            return this;
+        }
+
+        public Builder attack(int attack) {
+            this.attack = attack;
+            return this;
+        }
+
+        public Builder defense(int defense) {
+            this.defense = defense;
+            return this;
+        }
+
+        public Builder speed(int speed) {
+            this.speed = speed;
+            return this;
+        }
+    }
+
+    public Character(Builder builder) {
+        this.name = builder.name;
+        this.maxHp = builder.hp;
+        this.currentHp = builder.hp;
+        this.attack = builder.attack;
+        this.defense = builder.defense;
+        this.speed = builder.speed;
+    }
+
     public String getName() { return name; }
     public int getCurrentHp() { return currentHp; }
     public int getMaxHp() { return maxHp; }
