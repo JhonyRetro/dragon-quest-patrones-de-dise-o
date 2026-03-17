@@ -67,14 +67,10 @@ public class BattleService {
         }
     }
 
-    public BattleStartResult startBattleFromExternal(String fighter1Name, int fighter1Hp, int fighter1Atk,
-                                                     String fighter2Name, int fighter2Hp, int fighter2Atk) {
-        Character player = new Character(fighter1Name, fighter1Hp, fighter1Atk, 10, 10);
-        Character enemy = new Character(fighter2Name, fighter2Hp, fighter2Atk, 10, 10);
-        Battle battle = new Battle(player, enemy);
-        String battleId = UUID.randomUUID().toString();
-        battleRepository.save(battleId, battle);
-        return new BattleStartResult(battleId, battle);
+    public BattleStartResult startBattleFromExisting(Battle battle) {
+        String uuid = UUID.randomUUID().toString();
+        battleRepository.save(uuid, battle);
+        return new BattleStartResult(uuid, battle);
     }
 
     public record BattleStartResult(String battleId, Battle battle) {}
