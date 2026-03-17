@@ -1,27 +1,24 @@
 package com.taller.patrones.interfaces.rest;
 
-import com.taller.patrones.application.BattleService;
 import com.taller.patrones.domain.Battle;
 import com.taller.patrones.domain.Character;
+import com.taller.patrones.interfaces.CombatFacade;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
 import java.util.Map;
 
 @RestController
 @RequestMapping("/api/battle")
 @CrossOrigin(origins = "*")
 public class BattleController {
-
-    private final BattleService battleService = new BattleService();
-
+    private final CombatFacade combatFacade = new CombatFacade();
     @PostMapping("/start")
     public ResponseEntity<Map<String, Object>> startBattle(@RequestBody(required = false) Map<String, String> body) {
         String playerName = body != null && body.containsKey("playerName") ? body.get("playerName") : null;
         String enemyName = body != null && body.containsKey("enemyName") ? body.get("enemyName") : null;
 
-        var result = battleService.startBattle(playerName, enemyName);
+        var result = combatFacade.startBattle(playerName, enemyName);
         Battle battle = result.battle();
 
         return ResponseEntity.ok(Map.of(
@@ -31,8 +28,8 @@ public class BattleController {
                 "currentTurn", battle.getCurrentTurn(),
                 "battleLog", battle.getBattleLog(),
                 "finished", battle.isFinished(),
-                "playerAttacks", BattleService.PLAYER_ATTACKS,
-                "enemyAttacks", BattleService.ENEMY_ATTACKS,
+                "playerAttacks", CombatFacade.PLAYER_ATTACKS,
+                "enemyAttacks", CombatFacade.ENEMY_ATTACKS,
                 "lastDamage", 0,
                 "lastDamageTarget", ""
         ));
@@ -45,8 +42,7 @@ public class BattleController {
      */
     @PostMapping("/start/external")
     public ResponseEntity<Map<String, Object>> startBattleFromExternal(@RequestBody Map<String, Object> body) {
-        var adapter = new JSONToBattleAdapter(body);
-        var result = battleService.startBattleFromExisting(adapter.JSONToBattle());
+        var result = combatFacade.startBattleFromExternal(body);
         Battle battle = result.battle();
 
         return ResponseEntity.ok(Map.of(
@@ -56,7 +52,7 @@ public class BattleController {
                 "currentTurn", battle.getCurrentTurn(),
                 "battleLog", battle.getBattleLog(),
                 "finished", battle.isFinished(),
-                "playerAttacks", BattleService.PLAYER_ATTACKS,
+                "playerAttacks", CombatFacade.PLAYER_ATTACKS,
                 "lastDamage", 0,
                 "lastDamageTarget", ""
         ));
@@ -64,7 +60,7 @@ public class BattleController {
 
     @GetMapping("/{battleId}")
     public ResponseEntity<Map<String, Object>> getBattle(@PathVariable String battleId) {
-        Battle battle = battleService.getBattle(battleId);
+        Battle battle = combatFacade.getBattle(battleId);
         if (battle == null) return ResponseEntity.notFound().build();
         return ResponseEntity.ok(toBattleDto(battle));
     }
@@ -72,40 +68,40 @@ public class BattleController {
     @PostMapping("/{battleId}/attack")
     public ResponseEntity<Map<String, Object>> attack(@PathVariable String battleId,
                                                        @RequestBody Map<String, String> body) {
-        Battle battle = battleService.getBattle(battleId);
+        Battle battle = combatFacade.getBattle(battleId);
         if (battle == null) return ResponseEntity.notFound().build();
 
         String attackName = body != null && body.get("attack") != null ? body.get("attack") : "TACKLE";
 
         if (battle.isPlayerTurn()) {
-            battleService.executePlayerAttack(battleId, attackName);
+            combatFacade.attack(battleId, attackName);
         } else {
-            battleService.executeEnemyAttack(battleId, attackName);
+            combatFacade.attack(battleId, attackName);
         }
 
-        return ResponseEntity.ok(toBattleDto(battleService.getBattle(battleId)));
+        return ResponseEntity.ok(toBattleDto(combatFacade.getBattle(battleId)));
     }
 
     @PostMapping("/{battleId}/undo")
     public ResponseEntity<Map<String, Object>> undo(@PathVariable String battleId) {
-        Battle battle = battleService.getBattle(battleId);
+        Battle battle = combatFacade.getBattle(battleId);
         if (battle == null) {
             return ResponseEntity.notFound().build();
         }
-        battleService.undo();
-        return ResponseEntity.ok(toBattleDto(battleService.getBattle(battleId)));
+        combatFacade.undo();
+        return ResponseEntity.ok(toBattleDto(combatFacade.getBattle(battleId)));
     }
 
     @PostMapping("/{battleId}/enemy-turn")
     public ResponseEntity<Map<String, Object>> enemyTurn(@PathVariable String battleId) {
-        Battle battle = battleService.getBattle(battleId);
+        Battle battle = combatFacade.getBattle(battleId);
         if (battle == null) return ResponseEntity.notFound().build();
         if (battle.isPlayerTurn() || battle.isFinished()) {
             return ResponseEntity.ok(toBattleDto(battle));
         }
-        String attack = BattleService.ENEMY_ATTACKS.get((int) (Math.random() * BattleService.ENEMY_ATTACKS.size()));
-        battleService.executeEnemyAttack(battleId, attack);
-        return ResponseEntity.ok(toBattleDto(battleService.getBattle(battleId)));
+        String attack = CombatFacade.ENEMY_ATTACKS.get((int) (Math.random() * CombatFacade.ENEMY_ATTACKS.size()));
+        combatFacade.attack(battleId, attack);
+        return ResponseEntity.ok(toBattleDto(combatFacade.getBattle(battleId)));
     }
 
     private Map<String, Object> toBattleDto(Battle battle) {
@@ -115,7 +111,7 @@ public class BattleController {
                 "currentTurn", battle.getCurrentTurn(),
                 "battleLog", battle.getBattleLog(),
                 "finished", battle.isFinished(),
-                "playerAttacks", BattleService.PLAYER_ATTACKS,
+                "playerAttacks", CombatFacade.PLAYER_ATTACKS,
                 "lastDamage", battle.getLastDamage(),
                 "lastDamageTarget", battle.getLastDamageTarget() != null ? battle.getLastDamageTarget() : ""
         );

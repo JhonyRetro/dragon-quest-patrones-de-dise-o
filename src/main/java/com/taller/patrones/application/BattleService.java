@@ -8,7 +8,6 @@ import com.taller.patrones.infrastructure.persistence.BattleRepository;
 
 import java.util.ArrayDeque;
 import java.util.Deque;
-import java.util.List;
 import java.util.UUID;
 
 /**
@@ -26,9 +25,6 @@ public class BattleService {
             new AuditLog(),
             new RTStatsLog()
     );
-
-    public static final List<String> PLAYER_ATTACKS = List.of("TACKLE", "SLASH", "FIREBALL", "ICE_BEAM", "POISON_STING", "THUNDER", "METEOR");
-    public static final List<String> ENEMY_ATTACKS = List.of("TACKLE", "SLASH", "FIREBALL");
     private final Deque<Command> commandHistory = new ArrayDeque<>();
 
     public BattleStartResult startBattle(String playerName, String enemyName) {
