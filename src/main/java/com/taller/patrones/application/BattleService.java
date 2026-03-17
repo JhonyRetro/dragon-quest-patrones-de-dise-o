@@ -4,6 +4,7 @@ import com.taller.patrones.domain.Attack;
 import com.taller.patrones.domain.Battle;
 import com.taller.patrones.domain.Character;
 import com.taller.patrones.infrastructure.combat.CombatEngine;
+import com.taller.patrones.infrastructure.combat.logs.*;
 import com.taller.patrones.infrastructure.persistence.BattleRepository;
 
 import java.util.List;
@@ -19,6 +20,11 @@ public class BattleService {
 
     private final CombatEngine combatEngine = new CombatEngine();
     private final BattleRepository battleRepository = BattleRepository.getInstance();
+    private final EventPublisher eventPublisher = new EventPublisher(
+            new AnalyticsLog(),
+            new AuditLog(),
+            new RTStatsLog()
+    );
 
     public static final List<String> PLAYER_ATTACKS = List.of("TACKLE", "SLASH", "FIREBALL", "ICE_BEAM", "POISON_STING", "THUNDER", "METEOR");
     public static final List<String> ENEMY_ATTACKS = List.of("TACKLE", "SLASH", "FIREBALL");
@@ -44,7 +50,7 @@ public class BattleService {
 
         Attack attack = combatEngine.createAttack(attackName);
         int damage = combatEngine.calculateDamage(battle.getPlayer(), battle.getEnemy(), attack);
-        applyDamage(battle, battle.getPlayer(), battle.getEnemy(), damage, attack);
+        applyDamage(battleId, battle, battle.getPlayer(), battle.getEnemy(), damage, attack);
     }
 
     public void executeEnemyAttack(String battleId, String attackName) {
@@ -53,13 +59,14 @@ public class BattleService {
 
         Attack attack = combatEngine.createAttack(attackName != null ? attackName : "TACKLE");
         int damage = combatEngine.calculateDamage(battle.getEnemy(), battle.getPlayer(), attack);
-        applyDamage(battle, battle.getEnemy(), battle.getPlayer(), damage, attack);
+        applyDamage(battleId, battle, battle.getEnemy(), battle.getPlayer(), damage, attack);
     }
 
-    private void applyDamage(Battle battle, Character attacker, Character defender, int damage, Attack attack) {
+    private void applyDamage(String battleId, Battle battle, Character attacker, Character defender, int damage, Attack attack) {
         defender.takeDamage(damage);
         String target = defender == battle.getPlayer() ? "player" : "enemy";
         battle.setLastDamage(damage, target);
+        eventPublisher.notifyDamage(battleId, attacker, defender, damage, attack);
         battle.log(attacker.getName() + " usa " + attack.getName() + " y hace " + damage + " de daño a " + defender.getName());
         battle.switchTurn();
         if (!defender.isAlive()) {
