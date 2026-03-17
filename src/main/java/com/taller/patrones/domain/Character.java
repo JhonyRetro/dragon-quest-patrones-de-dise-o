@@ -78,6 +78,10 @@ public class Character {
         this.currentHp = Math.max(0, currentHp - damage);
     }
 
+    public void heal(int damage) {
+        this.currentHp = Math.min(maxHp, this.currentHp + damage);
+    }
+
     public boolean isAlive() {
         return currentHp > 0;
     }

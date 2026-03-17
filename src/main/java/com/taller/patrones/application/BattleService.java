@@ -1,12 +1,13 @@
 package com.taller.patrones.application;
 
-import com.taller.patrones.domain.Attack;
-import com.taller.patrones.domain.Battle;
+import com.taller.patrones.domain.*;
 import com.taller.patrones.domain.Character;
 import com.taller.patrones.infrastructure.combat.CombatEngine;
 import com.taller.patrones.infrastructure.combat.logs.*;
 import com.taller.patrones.infrastructure.persistence.BattleRepository;
 
+import java.util.ArrayDeque;
+import java.util.Deque;
 import java.util.List;
 import java.util.UUID;
 
@@ -28,6 +29,7 @@ public class BattleService {
 
     public static final List<String> PLAYER_ATTACKS = List.of("TACKLE", "SLASH", "FIREBALL", "ICE_BEAM", "POISON_STING", "THUNDER", "METEOR");
     public static final List<String> ENEMY_ATTACKS = List.of("TACKLE", "SLASH", "FIREBALL");
+    private final Deque<Command> commandHistory = new ArrayDeque<>();
 
     public BattleStartResult startBattle(String playerName, String enemyName) {
         Character player = new Character.Builder().name(playerName).hp(150).attack(25).defense(15).speed(20).build();
@@ -50,7 +52,7 @@ public class BattleService {
 
         Attack attack = combatEngine.createAttack(attackName);
         int damage = combatEngine.calculateDamage(battle.getPlayer(), battle.getEnemy(), attack);
-        applyDamage(battleId, battle, battle.getPlayer(), battle.getEnemy(), damage, attack);
+        attack(battleId, battle, battle.getPlayer(), battle.getEnemy(), attack, damage);
     }
 
     public void executeEnemyAttack(String battleId, String attackName) {
@@ -59,18 +61,19 @@ public class BattleService {
 
         Attack attack = combatEngine.createAttack(attackName != null ? attackName : "TACKLE");
         int damage = combatEngine.calculateDamage(battle.getEnemy(), battle.getPlayer(), attack);
-        applyDamage(battleId, battle, battle.getEnemy(), battle.getPlayer(), damage, attack);
+        attack(battleId, battle, battle.getEnemy(), battle.getPlayer(), attack, damage);
     }
 
-    private void applyDamage(String battleId, Battle battle, Character attacker, Character defender, int damage, Attack attack) {
-        defender.takeDamage(damage);
-        String target = defender == battle.getPlayer() ? "player" : "enemy";
-        battle.setLastDamage(damage, target);
-        eventPublisher.notifyDamage(battleId, attacker, defender, damage, attack);
-        battle.log(attacker.getName() + " usa " + attack.getName() + " y hace " + damage + " de daño a " + defender.getName());
-        battle.switchTurn();
-        if (!defender.isAlive()) {
-            battle.finish(attacker.getName());
+    private void attack(String battleId, Battle battle, Character attacker, Character defender, Attack attack, int damage) {
+        Command attackCommand = new AttackCommand(battleId, battle, attacker, defender, attack, damage, this.eventPublisher);
+        attackCommand.execute();
+        commandHistory.push(attackCommand);
+    }
+
+    public void undo() {
+        if (!commandHistory.isEmpty()) {
+            Command command = commandHistory.pop();
+            command.undo();
         }
     }
 
