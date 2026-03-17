@@ -1,6 +1,6 @@
 package com.taller.patrones.infrastructure.combat.logs;
 
-import com.taller.patrones.domain.Attack;
+import com.taller.patrones.domain.SimpleAttack;
 import com.taller.patrones.domain.Character;
 
 import java.util.List;
@@ -12,7 +12,7 @@ public class EventPublisher {
         this.listeners = List.of(listeners);
     }
 
-    public void notifyDamage(String battleId, Character attacker, Character defender, int damage, Attack attack) {
+    public void notifyDamage(String battleId, Character attacker, Character defender, int damage, SimpleAttack attack) {
         for (EventListener listener : listeners) {
             listener.updateDamage(battleId, attacker, defender, damage, attack);
         }

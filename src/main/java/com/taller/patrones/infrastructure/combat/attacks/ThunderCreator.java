@@ -1,10 +1,11 @@
 package com.taller.patrones.infrastructure.combat.attacks;
 
-import com.taller.patrones.domain.Attack;
+import com.taller.patrones.domain.AttackType;
+import com.taller.patrones.domain.SimpleAttack;
 
 public class ThunderCreator implements CombatAttackCreator {
     @Override
-    public Attack getAttack() {
-        return new Attack("Thunder", 90, Attack.AttackType.SPECIAL);
+    public SimpleAttack getAttack() {
+        return new SimpleAttack("Thunder", 90, AttackType.SPECIAL);
     }
 }

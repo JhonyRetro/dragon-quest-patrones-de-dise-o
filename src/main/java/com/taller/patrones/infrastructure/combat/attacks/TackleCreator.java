@@ -1,10 +1,11 @@
 package com.taller.patrones.infrastructure.combat.attacks;
 
-import com.taller.patrones.domain.Attack;
+import com.taller.patrones.domain.AttackType;
+import com.taller.patrones.domain.SimpleAttack;
 
 public class TackleCreator implements CombatAttackCreator {
     @Override
-    public Attack getAttack() {
-        return new Attack("Tackle", 40, Attack.AttackType.NORMAL);
+    public SimpleAttack getAttack() {
+        return new SimpleAttack("Tackle", 40, AttackType.NORMAL);
     }
 }

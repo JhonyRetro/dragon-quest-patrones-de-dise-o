@@ -1,10 +1,11 @@
 package com.taller.patrones.infrastructure.combat.attacks;
 
-import com.taller.patrones.domain.Attack;
+import com.taller.patrones.domain.AttackType;
+import com.taller.patrones.domain.SimpleAttack;
 
 public class FireballCreator implements CombatAttackCreator {
     @Override
-    public Attack getAttack() {
-        return new Attack("Fireball", 80, Attack.AttackType.SPECIAL);
+    public SimpleAttack getAttack() {
+        return new SimpleAttack("Fireball", 80, AttackType.SPECIAL);
     }
 }

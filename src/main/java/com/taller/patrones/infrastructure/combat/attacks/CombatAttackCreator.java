@@ -1,7 +1,7 @@
 package com.taller.patrones.infrastructure.combat.attacks;
 
-import com.taller.patrones.domain.Attack;
+import com.taller.patrones.domain.SimpleAttack;
 
 public interface CombatAttackCreator {
-    Attack getAttack();
+    SimpleAttack getAttack();
 }

@@ -1,6 +1,6 @@
 package com.taller.patrones.infrastructure.combat.logs;
 
-import com.taller.patrones.domain.Attack;
+import com.taller.patrones.domain.SimpleAttack;
 import com.taller.patrones.domain.Character;
 
 import java.time.LocalDateTime;
@@ -11,7 +11,7 @@ public class AnalyticsLog implements EventListener {
     private final ArrayList<String> analytics = new ArrayList<>();
 
     @Override
-    public void updateDamage(String battleId, Character attacker, Character defender, int damage, Attack attack) {
+    public void updateDamage(String battleId, Character attacker, Character defender, int damage, SimpleAttack attack) {
         String message = "Analytics: " + formattedTimestamp() + " - " + battleId + " - " +
                 attacker.getName() + " -> " + defender.getName() + " - " +
                 attack.getName() + " - " + damage + " de daño";

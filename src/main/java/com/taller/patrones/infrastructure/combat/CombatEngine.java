@@ -1,6 +1,6 @@
 package com.taller.patrones.infrastructure.combat;
 
-import com.taller.patrones.domain.Attack;
+import com.taller.patrones.domain.SimpleAttack;
 import com.taller.patrones.domain.Character;
 import com.taller.patrones.infrastructure.combat.attacks.AttackFactory;
 import com.taller.patrones.infrastructure.combat.damageStrategy.*;
@@ -16,7 +16,7 @@ public class CombatEngine {
      * Crea un ataque a partir de su nombre.
      * Cada ataque nuevo requiere modificar este método.
      */
-    public Attack createAttack(String name) {
+    public SimpleAttack createAttack(String name) {
         return attackFactory.createAttack(name);
     }
 
@@ -24,7 +24,7 @@ public class CombatEngine {
      * Calcula el daño según el tipo de ataque.
      * Cada fórmula nueva (ej. crítico, veneno con tiempo) requiere modificar este switch.
      */
-    public int calculateDamage(Character attacker, Character defender, Attack attack) {
+    public int calculateDamage(Character attacker, Character defender, SimpleAttack attack) {
         return switch (attack.getType()) {
             case NORMAL -> {
                 yield new NormalDamage().calculateDamage(attacker, defender, attack);
@@ -37,6 +37,9 @@ public class CombatEngine {
             }
             case CRITICAL -> {
                 yield new CriticalDamage().calculateDamage(attacker, defender, attack);
+            }
+            default -> {
+                yield 0;
             }
         };
     }

@@ -5,13 +5,13 @@ import com.taller.patrones.infrastructure.combat.logs.EventPublisher;
 public class AttackCommand extends Command {
     private final Character attacker;
     private final Character defender;
-    private final Attack attack;
+    private final SimpleAttack attack;
     private int damage;
     private final int lastDamage;
     private final String lastTarget;
     private boolean battleFinished;
 
-    public AttackCommand(String battleId, Battle battle, Character attacker, Character defender, Attack attack, int damage, EventPublisher eventPublisher) {
+    public AttackCommand(String battleId, Battle battle, Character attacker, Character defender, SimpleAttack attack, int damage, EventPublisher eventPublisher) {
         super(battleId, battle, eventPublisher);
         this.attacker = attacker;
         this.defender = defender;

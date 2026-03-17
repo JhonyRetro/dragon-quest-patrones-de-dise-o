@@ -1,11 +1,12 @@
 package com.taller.patrones.infrastructure.combat.attacks;
 
-import com.taller.patrones.domain.Attack;
+import com.taller.patrones.domain.ComboAttack;
+import com.taller.patrones.domain.SimpleAttack;
 
 import java.util.HashMap;
 
 public class AttackFactory {
-    private final HashMap<String, Attack> attacks;
+    private final HashMap<String, SimpleAttack> attacks;
     public AttackFactory() {
         this.attacks = new HashMap<>()
         {{
@@ -18,9 +19,18 @@ public class AttackFactory {
             put("THUNDER", new ThunderCreator().getAttack());
         }};
     }
-    public Attack createAttack(String name) {
+    public SimpleAttack createAttack(String name) {
         String n = name != null ? name.toUpperCase() : "";
         return this.attacks.getOrDefault(n, new DefaultAttackCreator().getAttack());
+    }
+
+    public ComboAttack createCombo (String... attacks) {
+        ComboAttack comboAttack = new ComboAttack();
+        for (String attack : attacks) {
+            String n = attack != null ? attack.toUpperCase() : "";
+            comboAttack.addAttack(createAttack(n));
+        }
+        return comboAttack;
     }
 
 }

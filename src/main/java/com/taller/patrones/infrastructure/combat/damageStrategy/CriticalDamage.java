@@ -1,12 +1,12 @@
 package com.taller.patrones.infrastructure.combat.damageStrategy;
 
-import com.taller.patrones.domain.Attack;
+import com.taller.patrones.domain.SimpleAttack;
 import com.taller.patrones.domain.Character;
 import java.util.Random;
 
 public class CriticalDamage implements DamageFormula {
     @Override
-    public int calculateDamage(Character attacker, Character defender, Attack attack) {
+    public int calculateDamage(Character attacker, Character defender, SimpleAttack attack) {
         float p = 0.2f;
         Random randomNumber = new Random();
         if (randomNumber.nextFloat() < p) {

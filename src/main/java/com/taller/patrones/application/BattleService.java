@@ -46,7 +46,7 @@ public class BattleService {
         Battle battle = battleRepository.findById(battleId);
         if (battle == null || battle.isFinished() || !battle.isPlayerTurn()) return;
 
-        Attack attack = combatEngine.createAttack(attackName);
+        SimpleAttack attack = combatEngine.createAttack(attackName);
         int damage = combatEngine.calculateDamage(battle.getPlayer(), battle.getEnemy(), attack);
         attack(battleId, battle, battle.getPlayer(), battle.getEnemy(), attack, damage);
     }
@@ -55,12 +55,12 @@ public class BattleService {
         Battle battle = battleRepository.findById(battleId);
         if (battle == null || battle.isFinished() || battle.isPlayerTurn()) return;
 
-        Attack attack = combatEngine.createAttack(attackName != null ? attackName : "TACKLE");
+        SimpleAttack attack = combatEngine.createAttack(attackName != null ? attackName : "TACKLE");
         int damage = combatEngine.calculateDamage(battle.getEnemy(), battle.getPlayer(), attack);
         attack(battleId, battle, battle.getEnemy(), battle.getPlayer(), attack, damage);
     }
 
-    private void attack(String battleId, Battle battle, Character attacker, Character defender, Attack attack, int damage) {
+    private void attack(String battleId, Battle battle, Character attacker, Character defender, SimpleAttack attack, int damage) {
         Command attackCommand = new AttackCommand(battleId, battle, attacker, defender, attack, damage, this.eventPublisher);
         attackCommand.execute();
         commandHistory.push(attackCommand);

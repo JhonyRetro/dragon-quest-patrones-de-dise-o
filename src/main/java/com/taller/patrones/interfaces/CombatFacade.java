@@ -1,7 +1,7 @@
 package com.taller.patrones.interfaces;
 
 import com.taller.patrones.application.BattleService;
-import com.taller.patrones.domain.Attack;
+import com.taller.patrones.domain.SimpleAttack;
 import com.taller.patrones.domain.Battle;
 import com.taller.patrones.infrastructure.combat.attacks.AttackFactory;
 import com.taller.patrones.interfaces.rest.JSONToBattleAdapter;
@@ -16,7 +16,7 @@ public class CombatFacade {
     public static final List<String> ENEMY_ATTACKS = List.of("TACKLE", "SLASH", "FIREBALL");
     private final BattleService battleService;
     private final AttackFactory attackFactory;
-    private Map<String, Attack> attacks;
+    private Map<String, SimpleAttack> attacks;
 
     public CombatFacade() {
         this.battleService = new BattleService();
