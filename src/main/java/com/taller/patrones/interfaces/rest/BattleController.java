@@ -73,11 +73,7 @@ public class BattleController {
 
         String attackName = body != null && body.get("attack") != null ? body.get("attack") : "TACKLE";
 
-        if (battle.isPlayerTurn()) {
-            combatFacade.attack(battleId, attackName);
-        } else {
-            combatFacade.attack(battleId, attackName);
-        }
+        combatFacade.attack(battleId, attackName);
 
         return ResponseEntity.ok(toBattleDto(combatFacade.getBattle(battleId)));
     }
