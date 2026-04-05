@@ -2,6 +2,8 @@ package com.taller.patrones.domain;
 
 /**
  * Representa un ataque que puede ejecutar un personaje.
+ * <p>
+ * Perfecto
  */
 public class SimpleAttack implements Attack {
 
@@ -15,7 +17,15 @@ public class SimpleAttack implements Attack {
         this.type = type;
     }
 
-    public String getName() { return name; }
-    public int getBasePower() { return basePower; }
-    public AttackType getType() { return type; }
+    public String getName() {
+        return name;
+    }
+
+    public int getBasePower() {
+        return basePower;
+    }
+
+    public AttackType getType() {
+        return type;
+    }
 }

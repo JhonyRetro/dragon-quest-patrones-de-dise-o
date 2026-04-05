@@ -10,8 +10,8 @@ public class Battle {
 
     private final Character player;
     private final Character enemy;
-    private String currentTurn;
     private final List<String> battleLog;
+    private String currentTurn;
     private boolean finished;
     private int lastDamage;
     private String lastDamageTarget;
@@ -68,7 +68,7 @@ public class Battle {
 
     public void resume() {
         finished = false;
-        log("Se reanuda la batalla");
+        log("Se reanuda la batalla"); //Esta es buena
     }
 
     public boolean isPlayerTurn() {

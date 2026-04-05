@@ -2,6 +2,9 @@ package com.taller.patrones.infrastructure.combat.attacks;
 
 import com.taller.patrones.domain.SimpleAttack;
 
-public interface CombatAttackCreator {
+/**
+ * No los llames Creator, llamalos Factory, así se entiende mejor
+ */
+public interface CombatAttackFactory {
     SimpleAttack getAttack();
 }

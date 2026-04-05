@@ -3,9 +3,12 @@ package com.taller.patrones.infrastructure.combat.attacks;
 import com.taller.patrones.domain.AttackType;
 import com.taller.patrones.domain.SimpleAttack;
 
-public class PoisonStingCreator implements CombatAttackCreator {
+/**
+ * No los llames Creator, llamalos Factory, así se entiende mejor
+ */
+public class TackleFactory implements CombatAttackFactory {
     @Override
     public SimpleAttack getAttack() {
-        return new SimpleAttack("Poison Sting", 20, AttackType.STATUS);
+        return new SimpleAttack("Tackle", 40, AttackType.NORMAL);
     }
 }

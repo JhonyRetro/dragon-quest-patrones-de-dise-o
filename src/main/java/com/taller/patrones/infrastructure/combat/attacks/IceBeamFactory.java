@@ -3,9 +3,12 @@ package com.taller.patrones.infrastructure.combat.attacks;
 import com.taller.patrones.domain.AttackType;
 import com.taller.patrones.domain.SimpleAttack;
 
-public class MeteorCreator implements CombatAttackCreator {
+/**
+ * No los llames Creator, llamalos Factory, así se entiende mejor
+ */
+public class IceBeamFactory implements CombatAttackFactory {
     @Override
     public SimpleAttack getAttack() {
-        return new SimpleAttack("Meteor", 120, AttackType.SPECIAL);
+        return new SimpleAttack("Ice Beam", 70, AttackType.SPECIAL);
     }
 }

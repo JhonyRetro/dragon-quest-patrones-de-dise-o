@@ -10,19 +10,23 @@ import java.util.concurrent.ConcurrentHashMap;
  * <p>
  * Nota: BattleService hace new BattleRepository() cada vez. Si otro servicio
  * también creara su propio BattleRepository, ¿compartirían las batallas?
+ * <p>
+ * Muy bien
  */
 public class BattleRepository {
-    private static BattleRepository instance;
     private static final Map<String, Battle> battles = new ConcurrentHashMap<>();
+    private static BattleRepository instance;
 
-    private BattleRepository(){
+    private BattleRepository() {
     }
+
     public static BattleRepository getInstance() {
         if (instance == null) {
             instance = new BattleRepository();
         }
         return instance;
     }
+
     public void save(String id, Battle battle) {
         battles.put(id, battle);
     }
