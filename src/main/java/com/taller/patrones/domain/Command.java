@@ -2,6 +2,10 @@ package com.taller.patrones.domain;
 
 import com.taller.patrones.infrastructure.combat.logs.EventPublisher;
 
+/**
+ * No está mal, en vez de una interfaz usas una clase abstracta, se puede hacer. No sé si me convence el nombre de la clase,
+ * muy general
+ */
 public abstract class Command {
     protected final String battleId;
     protected final Battle battle;

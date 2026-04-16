@@ -3,9 +3,12 @@ package com.taller.patrones.infrastructure.combat.attacks;
 import com.taller.patrones.domain.AttackType;
 import com.taller.patrones.domain.SimpleAttack;
 
-public class FireballCreator implements CombatAttackCreator {
+/**
+ * No los llames Creator, llamalos Factory, así se entiende mejor
+ */
+public class MeteorFactory implements CombatAttackFactory {
     @Override
     public SimpleAttack getAttack() {
-        return new SimpleAttack("Fireball", 80, AttackType.SPECIAL);
+        return new SimpleAttack("Meteor", 120, AttackType.SPECIAL);
     }
 }

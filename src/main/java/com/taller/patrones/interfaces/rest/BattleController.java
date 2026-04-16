@@ -13,6 +13,7 @@ import java.util.Map;
 @CrossOrigin(origins = "*")
 public class BattleController {
     private final CombatFacade combatFacade = new CombatFacade();
+
     @PostMapping("/start")
     public ResponseEntity<Map<String, Object>> startBattle(@RequestBody(required = false) Map<String, String> body) {
         String playerName = body != null && body.containsKey("playerName") ? body.get("playerName") : null;
@@ -67,7 +68,7 @@ public class BattleController {
 
     @PostMapping("/{battleId}/attack")
     public ResponseEntity<Map<String, Object>> attack(@PathVariable String battleId,
-                                                       @RequestBody Map<String, String> body) {
+                                                      @RequestBody Map<String, String> body) {
         Battle battle = combatFacade.getBattle(battleId);
         if (battle == null) return ResponseEntity.notFound().build();
 
@@ -78,7 +79,7 @@ public class BattleController {
         return ResponseEntity.ok(toBattleDto(combatFacade.getBattle(battleId)));
     }
 
-    @PostMapping("/{battleId}/undo")
+    @PostMapping("/{battleId}/undo") // Esto debería ser un GET, no estás mandando nada en un body para usarlo.
     public ResponseEntity<Map<String, Object>> undo(@PathVariable String battleId) {
         Battle battle = combatFacade.getBattle(battleId);
         if (battle == null) {
@@ -96,7 +97,7 @@ public class BattleController {
             return ResponseEntity.ok(toBattleDto(battle));
         }
         String attack = CombatFacade.ENEMY_ATTACKS.get((int) (Math.random() * CombatFacade.ENEMY_ATTACKS.size()));
-        combatFacade.attack(battleId, attack);
+        combatFacade.attack(battleId, attack); // no deberías usar tu método de executeEnemyTurn?
         return ResponseEntity.ok(toBattleDto(combatFacade.getBattle(battleId)));
     }
 

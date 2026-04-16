@@ -6,12 +6,13 @@ public class AttackCommand extends Command {
     private final Character attacker;
     private final Character defender;
     private final SimpleAttack attack;
-    private int damage;
     private final int lastDamage;
     private final String lastTarget;
+    private int damage;
     private boolean battleFinished;
 
-    public AttackCommand(String battleId, Battle battle, Character attacker, Character defender, SimpleAttack attack, int damage, EventPublisher eventPublisher) {
+    public AttackCommand(String battleId, Battle battle, Character attacker, Character defender, SimpleAttack attack,
+                         int damage, EventPublisher eventPublisher) {
         super(battleId, battle, eventPublisher);
         this.attacker = attacker;
         this.defender = defender;
@@ -29,7 +30,7 @@ public class AttackCommand extends Command {
         battle.setLastDamage(damage, target);
         battle.log(attacker.getName() + " usa " + attack.getName() + " y hace " + damage + " de daño a " +
                 defender.getName());
-        eventPublisher.notifyDamage(this.battleId, this.attacker, this.defender, this.damage, this.attack);
+        eventPublisher.notifyDamage(this.battleId, this.attacker, this.defender, this.damage, this.attack); // Bien
         battle.switchTurn();
         if (!defender.isAlive()) {
             battle.finish(attacker.getName());
@@ -37,7 +38,7 @@ public class AttackCommand extends Command {
     }
 
     @Override
-    public void undo() {
+    public void undo() { // Bieeen
         defender.heal(this.damage);
         battle.switchTurn();
         battle.setLastDamage(this.lastDamage, this.lastTarget);

@@ -2,6 +2,9 @@ package com.taller.patrones.domain;
 
 import java.util.ArrayList;
 
+/**
+ * Bieen
+ */
 public class ComboAttack implements Attack {
 
     private ArrayList<Attack> attacks;
